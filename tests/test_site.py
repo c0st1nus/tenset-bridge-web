@@ -81,6 +81,14 @@ def test_contacts_has_phone_and_email_links():
     assert 'href="tel:' in contacts
 
 
+def test_form_has_required_fields_and_id():
+    html, _ = load()
+    assert 'id="request-form"' in html
+    for name in ["name", "phone", "from", "to", "cargoType", "transport", "comment"]:
+        assert f'name="{name}"' in html, name
+    assert html.count("required") >= 4
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):

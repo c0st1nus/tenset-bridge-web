@@ -106,3 +106,29 @@ h3 { font-size: 1.25rem; }
 
 address { font-style: normal; line-height: 2; }
 address a { color: #1d4f91; }
+
+.request-form {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+.request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+.request-form input,
+.request-form select,
+.request-form textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border: 1px solid #b8c2cf;
+  border-radius: 6px;
+  background: #ffffff;
+}
+.request-form button { justify-self: start; cursor: pointer; }
+.request-form button:disabled { opacity: 0.6; cursor: wait; }
+.error { color: #b3261e; font-size: 0.9rem; font-weight: 400; min-height: 1em; }
+#request-status { font-weight: 600; }

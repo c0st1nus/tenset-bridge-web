@@ -76,8 +76,38 @@
   </section>
 
   <section id="request">
-    <h2>Оставить заявку</h2>
-    <p class="placeholder">[заглушка: форма заявки]</p>
+    <div class="container">
+      <h2>Оставить заявку</h2>
+      <p>Укажите маршрут и тип груза. Мы свяжемся с вами и уточним стоимость.</p>
+      <form id="request-form" class="request-form" novalidate>
+        <label>Имя * <input type="text" name="name" required autocomplete="name">
+          <span class="error" data-error="name"></span></label>
+        <label>Телефон * <input type="tel" name="phone" required autocomplete="tel">
+          <span class="error" data-error="phone"></span></label>
+        <label>Откуда * <input type="text" name="from" required>
+          <span class="error" data-error="from"></span></label>
+        <label>Куда * <input type="text" name="to" required>
+          <span class="error" data-error="to"></span></label>
+        <label>Тип груза <select name="cargoType">
+            <option value="">Не выбрано</option>
+            <option value="general">Сборный груз</option>
+            <option value="container">Контейнер</option>
+            <option value="wagon">Вагон</option>
+            <option value="other">Другое</option>
+          </select>
+          <span class="error" data-error="cargoType"></span></label>
+        <label>Вид транспорта <select name="transport">
+            <option value="">Не выбрано</option>
+            <option value="road">Авто</option>
+            <option value="rail">ЖД</option>
+          </select>
+          <span class="error" data-error="transport"></span></label>
+        <label>Комментарий <textarea name="comment" rows="3"></textarea>
+          <span class="error" data-error="comment"></span></label>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <p id="request-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
   <section id="contacts">
