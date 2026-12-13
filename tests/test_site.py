@@ -49,6 +49,18 @@ def test_assets_linked():
     assert ("js/main.js", "module") in c.scripts
 
 
+def test_hero_has_request_and_call_buttons():
+    html, _ = load()
+    assert 'href="#request"' in html
+    assert 'href="tel:' in html
+
+
+def test_services_has_road_and_rail_cards():
+    html, _ = load()
+    assert "Автомобильные перевозки" in html
+    assert "ЖД-перевозки" in html
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):
