@@ -61,6 +61,13 @@ def test_services_has_road_and_rail_cards():
     assert "ЖД-перевозки" in html
 
 
+def test_conditions_lists_five_terms_marked_as_placeholders():
+    html, _ = load()
+    for term in ["Оплата", "Сроки", "Страхование груза", "Ответственность", "Документы"]:
+        assert f"<dt>{term}</dt>" in html, term
+    assert html.count('<dd class="placeholder">') >= 5
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):
