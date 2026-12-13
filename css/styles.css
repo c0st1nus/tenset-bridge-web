@@ -132,3 +132,17 @@ address a { color: #1d4f91; }
 .request-form button:disabled { opacity: 0.6; cursor: wait; }
 .error { color: #b3261e; font-size: 0.9rem; font-weight: 400; min-height: 1em; }
 #request-status { font-weight: 600; }
+
+@media (max-width: 640px) {
+  section { padding: 48px 16px; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+  .grid, .steps { grid-template-columns: 1fr; }
+  .btn {
+    display: block;
+    margin: 0 0 12px;
+    text-align: center;
+  }
+  .request-form button { justify-self: stretch; }
+  .stats { gap: 20px; }
+}
