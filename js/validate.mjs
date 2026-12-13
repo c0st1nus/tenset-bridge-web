@@ -14,7 +14,7 @@ export function validateRequest(data) {
   }
 
   const phone = value("phone").replace(/[\s()-]/g, "").replace(/^\+/, "");
-  if (phone !== "" && !/^\d{10,15}$/.test(phone)) {
+  if (value("phone") !== "" && !/^\d{10,15}$/.test(phone)) {
     errors.phone = "Введите корректный номер телефона";
   }
 

@@ -28,3 +28,9 @@ test("transport must be road, rail or empty", () => {
   assert.ok(validateRequest({ ...good, transport: "sea" }).errors.transport);
   assert.equal(validateRequest({ ...good, transport: "" }).ok, true);
 });
+
+test("phone made only of separators is rejected", () => {
+  for (const phone of ["---", "+", "( )", " - "]) {
+    assert.ok(validateRequest({ ...good, phone }).errors.phone, phone);
+  }
+});

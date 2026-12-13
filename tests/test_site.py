@@ -89,6 +89,21 @@ def test_form_has_required_fields_and_id():
     assert html.count("required") >= 4
 
 
+def test_contact_links_are_marked_as_placeholders():
+    import re
+    html, _ = load()
+    links = re.findall(r'<a [^>]*href="(?:tel:|mailto:|https://wa\.me)[^"]*"[^>]*>(.*?)</a>', html, re.S)
+    assert links, "no contact links found"
+    for text in links:
+        assert "заглушка" in text, text
+
+
+def test_stats_are_marked_as_placeholders():
+    html, _ = load()
+    about = html.split('<section id="about">')[1].split("</section>")[0]
+    assert "[0]" not in about
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):
