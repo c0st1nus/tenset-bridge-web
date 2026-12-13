@@ -68,6 +68,19 @@ def test_conditions_lists_five_terms_marked_as_placeholders():
     assert html.count('<dd class="placeholder">') >= 5
 
 
+def test_how_has_three_steps():
+    html, _ = load()
+    assert html.count('<ol class="steps">') == 1
+    assert html.split('<ol class="steps">')[1].split("</ol>")[0].count("<li>") == 3
+
+
+def test_contacts_has_phone_and_email_links():
+    html, _ = load()
+    contacts = html.split('<section id="contacts">')[1].split("</section>")[0]
+    assert 'href="mailto:' in contacts
+    assert 'href="tel:' in contacts
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):
