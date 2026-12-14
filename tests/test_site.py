@@ -104,13 +104,6 @@ def test_stats_are_marked_as_placeholders():
     assert "[0]" not in about
 
 
-def test_hero_has_decorative_logistics_background():
-    html, _ = load()
-    hero = html.split('<section id="hero">')[1].split("</section>")[0]
-    assert 'class="hero-bg"' in hero
-    assert 'aria-hidden="true"' in hero
-    assert "<animateMotion" in hero
-
 
 def test_motion_respects_reduced_motion_preference():
     css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
@@ -128,28 +121,30 @@ def test_about_has_no_invented_figures():
     assert 'class="stats"' not in about
 
 
-def test_vehicles_have_rotating_wheels_and_bounce():
-    html, _ = load()
-    hero = html.split('<section id="hero">')[1].split("</section>")[0]
-    assert hero.count('<animateTransform attributeName="transform" type="rotate"') >= 4
-    assert 'type="translate"' in hero
 
-
-def test_train_has_smoke_puffs():
-    html, _ = load()
-    hero = html.split('<section id="hero">')[1].split("</section>")[0]
-    assert 'class="smoke"' in hero
-
-
-def test_background_hills_drift():
-    css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
-    assert ".hero-bg .hills" in css
-    assert "hills-drift" in css
 
 
 def test_reveal_is_staggered():
     js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
     assert "transitionDelay" in js
+
+
+def test_road_layer_spans_the_page():
+    html, _ = load()
+    assert 'id="road-layer" aria-hidden="true"' in html
+
+
+def test_road_module_drives_vehicles_on_scroll():
+    road = (ROOT / "js" / "road.js").read_text(encoding="utf-8")
+    assert "getPointAtLength" in road
+    assert "requestAnimationFrame" in road
+    assert '"scroll"' in road
+    assert "prefers-reduced-motion" in road
+
+
+def test_main_imports_road_module():
+    js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+    assert 'from "./road.js"' in js
 
 
 if __name__ == "__main__":

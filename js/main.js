@@ -1,8 +1,11 @@
 // Точка входа: анимация появления блоков и обработчик формы заявки.
 import { validateRequest } from "./validate.mjs";
 import { submitRequest } from "./form.js";
+import { initRoad } from "./road.js";
 
 document.documentElement.classList.add("js");
+
+initRoad();
 
 // Блоки плавно появляются при прокрутке. Без JS или с настройкой
 // «меньше движения» все блоки видны сразу (см. CSS).
