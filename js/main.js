@@ -7,7 +7,10 @@ document.documentElement.classList.add("js");
 // Блоки плавно появляются при прокрутке. Без JS или с настройкой
 // «меньше движения» все блоки видны сразу (см. CSS).
 const revealTargets = document.querySelectorAll("section:not(#hero) .container > *");
-revealTargets.forEach((el) => el.classList.add("reveal"));
+revealTargets.forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.transitionDelay = `${(i % 4) * 80}ms`;
+});
 
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver(

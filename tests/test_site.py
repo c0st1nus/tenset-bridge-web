@@ -128,6 +128,30 @@ def test_about_has_no_invented_figures():
     assert 'class="stats"' not in about
 
 
+def test_vehicles_have_rotating_wheels_and_bounce():
+    html, _ = load()
+    hero = html.split('<section id="hero">')[1].split("</section>")[0]
+    assert hero.count('<animateTransform attributeName="transform" type="rotate"') >= 4
+    assert 'type="translate"' in hero
+
+
+def test_train_has_smoke_puffs():
+    html, _ = load()
+    hero = html.split('<section id="hero">')[1].split("</section>")[0]
+    assert 'class="smoke"' in hero
+
+
+def test_background_hills_drift():
+    css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+    assert ".hero-bg .hills" in css
+    assert "hills-drift" in css
+
+
+def test_reveal_is_staggered():
+    js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+    assert "transitionDelay" in js
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):
