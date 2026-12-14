@@ -147,6 +147,33 @@ def test_main_imports_road_module():
     assert 'from "./road.js"' in js
 
 
+def test_hero_has_decorative_logistics_background():
+    html, _ = load()
+    hero = html.split('<section id="hero">')[1].split("</section>")[0]
+    assert 'class="hero-bg"' in hero
+    assert 'aria-hidden="true"' in hero
+    assert "<animateMotion" in hero
+
+
+def test_vehicles_have_rotating_wheels_and_bounce():
+    html, _ = load()
+    hero = html.split('<section id="hero">')[1].split("</section>")[0]
+    assert hero.count('<animateTransform attributeName="transform" type="rotate"') >= 4
+    assert 'type="translate"' in hero
+
+
+def test_train_has_smoke_puffs():
+    html, _ = load()
+    hero = html.split('<section id="hero">')[1].split("</section>")[0]
+    assert 'class="smoke"' in hero
+
+
+def test_background_hills_drift():
+    css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+    assert ".hero-bg .hills" in css
+    assert "hills-drift" in css
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):

@@ -10,7 +10,56 @@
 <body>
   <div id="road-layer" aria-hidden="true"></div>
   <section id="hero">
-    
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <path id="road" d="M60 470 C 300 380, 420 560, 640 330 S 1000 120, 1140 150"/>
+          <path id="rail" d="M60 170 C 260 90, 420 250, 620 210 S 980 430, 1140 380"/>
+        </defs>
+        <g class="hills">
+          <path d="M0 470 Q75 420 150 470 Q225 520 300 470 Q375 420 450 470 Q525 520 600 470 Q675 420 750 470 Q825 520 900 470 Q975 420 1050 470 Q1125 520 1200 470 Q1275 420 1350 470 Q1425 520 1500 470 Q1575 420 1650 470 Q1725 520 1800 470 V600 H0 Z"/>
+        </g>
+        <g class="grid">
+          <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M200 0V600M400 0V600M600 0V600M800 0V600M1000 0V600"/>
+        </g>
+        <use href="#road" class="route route-road"/>
+        <use href="#rail" class="route route-rail"/>
+        <g class="cities">
+          <circle cx="60" cy="470" r="7"/><circle cx="640" cy="330" r="7"/><circle cx="1140" cy="150" r="7"/>
+          <circle cx="60" cy="170" r="7"/><circle cx="620" cy="210" r="7"/><circle cx="1140" cy="380" r="7"/>
+        </g>
+        <g class="vehicle vehicle-truck">
+          <g class="bounce">
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.2; 0 0" dur="0.5s" repeatCount="indefinite"/>
+            <rect x="-16" y="-12" width="22" height="14" rx="2"/>
+            <rect x="8" y="-9" width="10" height="11" rx="2"/>
+            <rect x="-14" y="-10" width="8" height="4" rx="1" class="glass"/>
+            <g class="wheel"><circle cx="-8" cy="4" r="3.2"/><animateTransform attributeName="transform" type="rotate" from="0 -8 4" to="360 -8 4" dur="0.5s" repeatCount="indefinite"/></g>
+            <g class="wheel"><circle cx="12" cy="4" r="3.2"/><animateTransform attributeName="transform" type="rotate" from="0 12 4" to="360 12 4" dur="0.5s" repeatCount="indefinite"/></g>
+          </g>
+          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#road"/></animateMotion>
+        </g>
+        <g class="vehicle vehicle-train">
+          <g class="bounce">
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -0.8; 0 0" dur="0.9s" repeatCount="indefinite"/>
+            <rect x="-18" y="-8" width="36" height="14" rx="3"/>
+            <rect x="-6" y="-15" width="10" height="8" rx="1"/>
+            <rect x="-12" y="-5" width="6" height="4" rx="1" class="glass"/>
+            <rect x="0" y="-5" width="6" height="4" rx="1" class="glass"/>
+            <g class="smoke">
+              <circle cx="-1" cy="-17" r="2.5"><animate attributeName="cy" values="-17;-40" dur="1.8s" repeatCount="indefinite"/><animate attributeName="r" values="2.5;7" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="1.8s" repeatCount="indefinite"/></circle>
+              <circle cx="-1" cy="-17" r="2.5"><animate attributeName="cy" values="-17;-40" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="r" values="2.5;7" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle>
+              <circle cx="-1" cy="-17" r="2.5"><animate attributeName="cy" values="-17;-40" dur="1.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="r" values="2.5;7" dur="1.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></circle>
+            </g>
+            <g class="wheel"><circle cx="-12" cy="8" r="3"/><animateTransform attributeName="transform" type="rotate" from="0 -12 8" to="360 -12 8" dur="0.7s" repeatCount="indefinite"/></g>
+            <g class="wheel"><circle cx="-2" cy="8" r="3"/><animateTransform attributeName="transform" type="rotate" from="0 -2 8" to="360 -2 8" dur="0.7s" repeatCount="indefinite"/></g>
+            <g class="wheel"><circle cx="8" cy="8" r="3"/><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="0.7s" repeatCount="indefinite"/></g>
+            <g class="wheel"><circle cx="16" cy="8" r="3"/><animateTransform attributeName="transform" type="rotate" from="0 16 8" to="360 16 8" dur="0.7s" repeatCount="indefinite"/></g>
+          </g>
+          <animateMotion dur="20s" repeatCount="indefinite" rotate="auto"><mpath href="#rail"/></animateMotion>
+        </g>
+      </svg>
+    </div>
     <div class="container hero-content">
       <h1>Tenset Bridge</h1>
       <p class="lead">Автомобильные и железнодорожные перевозки по Казахстану. <span class="placeholder">[заглушка: уточнить формулировку]</span></p>
