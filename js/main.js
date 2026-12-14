@@ -1,6 +1,30 @@
-// Точка входа: подключает обработчик формы заявки.
+// Точка входа: анимация появления блоков и обработчик формы заявки.
 import { validateRequest } from "./validate.mjs";
 import { submitRequest } from "./form.js";
+
+document.documentElement.classList.add("js");
+
+// Блоки плавно появляются при прокрутке. Без JS или с настройкой
+// «меньше движения» все блоки видны сразу (см. CSS).
+const revealTargets = document.querySelectorAll("section:not(#hero) .container > *");
+revealTargets.forEach((el) => el.classList.add("reveal"));
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.15 }
+  );
+  revealTargets.forEach((el) => observer.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add("in"));
+}
 
 const MESSAGES = {
   "no-endpoint": "Заявка временно не принимается, позвоните нам",

@@ -104,6 +104,30 @@ def test_stats_are_marked_as_placeholders():
     assert "[0]" not in about
 
 
+def test_hero_has_decorative_logistics_background():
+    html, _ = load()
+    hero = html.split('<section id="hero">')[1].split("</section>")[0]
+    assert 'class="hero-bg"' in hero
+    assert 'aria-hidden="true"' in hero
+    assert "<animateMotion" in hero
+
+
+def test_motion_respects_reduced_motion_preference():
+    css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+    assert "prefers-reduced-motion" in css
+
+
+def test_reveal_on_scroll_is_wired():
+    js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+    assert "IntersectionObserver" in js
+
+
+def test_about_has_no_invented_figures():
+    html, _ = load()
+    about = html.split('<section id="about">')[1].split("</section>")[0]
+    assert 'class="stats"' not in about
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):

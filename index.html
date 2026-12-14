@@ -9,7 +9,35 @@
 </head>
 <body>
   <section id="hero">
-    <div class="container">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <path id="road" d="M60 470 C 300 380, 420 560, 640 330 S 1000 120, 1140 150"/>
+          <path id="rail" d="M60 170 C 260 90, 420 250, 620 210 S 980 430, 1140 380"/>
+        </defs>
+        <g class="grid">
+          <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M200 0V600M400 0V600M600 0V600M800 0V600M1000 0V600"/>
+        </g>
+        <use href="#road" class="route route-road"/>
+        <use href="#rail" class="route route-rail"/>
+        <g class="cities">
+          <circle cx="60" cy="470" r="7"/><circle cx="640" cy="330" r="7"/><circle cx="1140" cy="150" r="7"/>
+          <circle cx="60" cy="170" r="7"/><circle cx="620" cy="210" r="7"/><circle cx="1140" cy="380" r="7"/>
+        </g>
+        <g class="vehicle vehicle-truck">
+          <rect x="-16" y="-9" width="22" height="14" rx="2"/>
+          <rect x="8" y="-6" width="10" height="11" rx="2"/>
+          <circle cx="-8" cy="7" r="3"/><circle cx="12" cy="7" r="3"/>
+          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#road"/></animateMotion>
+        </g>
+        <g class="vehicle vehicle-train">
+          <rect x="-18" y="-8" width="36" height="14" rx="3"/>
+          <rect x="-6" y="-14" width="10" height="6" rx="1"/>
+          <animateMotion dur="20s" repeatCount="indefinite" rotate="auto"><mpath href="#rail"/></animateMotion>
+        </g>
+      </svg>
+    </div>
+    <div class="container hero-content">
       <h1>Tenset Bridge</h1>
       <p class="lead">Автомобильные и железнодорожные перевозки по Казахстану. <span class="placeholder">[заглушка: уточнить формулировку]</span></p>
       <div class="actions">
@@ -22,12 +50,8 @@
   <section id="about">
     <div class="container">
       <h2>О компании</h2>
-      <p class="placeholder">[заглушка: текст о компании]</p>
-      <div class="stats">
-        <div><strong class="placeholder">[заглушка]</strong><span>лет на рынке</span></div>
-        <div><strong class="placeholder">[заглушка]</strong><span>перевозок в год</span></div>
-        <div><strong class="placeholder">[заглушка]</strong><span>маршрутов</span></div>
-      </div>
+      <p>Tenset Bridge организует перевозку грузов автомобильным транспортом и по железной дороге внутри Казахстана. Мы помогаем подобрать подходящий вид транспорта под груз, маршрут и сроки, а вы получаете один понятный контакт от заявки до доставки.</p>
+      <p>Работаем с малым и средним бизнесом, которому нужна предсказуемая логистика без лишней бюрократии.</p>
     </div>
   </section>
 
@@ -37,11 +61,11 @@
       <div class="grid">
         <article class="card">
           <h3>Автомобильные перевозки</h3>
-          <p class="placeholder">[заглушка: описание автоперевозок]</p>
+          <p>Доставка сборных и отдельных грузов автомобилями по городам и регионам Казахстана. Подбираем машину под объём и тип груза, согласуем время погрузки и разгрузки.</p>
         </article>
         <article class="card">
           <h3>ЖД-перевозки</h3>
-          <p class="placeholder">[заглушка: описание ЖД-перевозок, вагоны и контейнеры]</p>
+          <p>Отправка грузов вагонами и контейнерами по железной дороге. Подходит для крупных партий и маршрутов, где важны стоимость и надёжность.</p>
         </article>
       </div>
     </div>
