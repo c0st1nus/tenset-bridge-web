@@ -34,7 +34,8 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 
 const MESSAGES = {
   "no-endpoint": "Заявка временно не принимается, позвоните нам",
-  network: "Не удалось отправить, попробуйте ещё раз",
+  network: "Не удалось отправить, попробуйте ещё раз или позвоните нам",
+  busy: "Слишком много заявок, попробуйте через минуту",
   success: "Спасибо, мы свяжемся с вами",
 };
 
@@ -63,6 +64,7 @@ if (form) {
 
     if (res.ok) {
       status.textContent = MESSAGES.success;
+      form.reset();
     } else {
       status.textContent = MESSAGES[res.reason] ?? MESSAGES.network;
     }

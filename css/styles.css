@@ -374,3 +374,12 @@ address a { color: #1d4f91; }
   from { transform: translateX(0); }
   to { transform: translateX(-300px); }
 }
+
+/* Поле-ловушка для ботов: убрано с экрана, но не display:none — некоторые боты такие поля пропускают. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
